@@ -10,14 +10,17 @@ class Settings:
     PORT: int = int(os.environ.get("PORT", 4000))
     HOST: str = os.environ.get("HOST", "0.0.0.0")
     DEBUG: bool = os.environ.get("DEBUG", "false").lower() == "true"
+    IS_VERCEL: bool = bool(os.environ.get("VERCEL"))
 
     # Database Backend Selection ("postgres" for PostgreSQL-only, or "mongodb")
     DATA_BACKEND: str = os.environ.get("DATA_BACKEND", "postgres").strip().lower()
 
     # PostgreSQL (Authentication, Users, Products, Carts, Orders, Newsletter)
-    POSTGRES_DSN: str = os.environ.get(
-        "POSTGRES_DSN",
-        "postgresql://postgres:postgres@localhost:5432/ecommerce",
+    POSTGRES_DSN: str = (
+        os.environ.get("POSTGRES_DSN")
+        or os.environ.get("DATABASE_URL")
+        or os.environ.get("POSTGRES_URL")
+        or "postgresql://postgres:postgres@localhost:5432/ecommerce"
     )
 
     # Optional MongoDB / pymongo (only used when DATA_BACKEND=mongodb)
@@ -30,9 +33,18 @@ class Settings:
     JWT_EXPIRY_SECONDS: int = int(os.environ.get("JWT_EXPIRY_SECONDS", 60 * 60 * 24 * 7))
 
     # Media / Uploads
-    UPLOAD_FOLDER: Path = Path(os.environ.get("UPLOAD_FOLDER", str(BASE_DIR / "upload" / "images")))
+    SEED_IMAGES_DIR: Path = BASE_DIR / "upload" / "images"
+    UPLOAD_FOLDER: Path = Path(
+        os.environ.get(
+            "UPLOAD_FOLDER",
+            "/tmp/shobby_uploads" if IS_VERCEL else str(SEED_IMAGES_DIR),
+        )
+    )
     ALLOWED_EXTENSIONS: set[str] = {"png", "jpg", "jpeg", "webp", "gif"}
-    PUBLIC_BASE_URL: str = os.environ.get("PUBLIC_BASE_URL", f"http://localhost:{PORT}")
+    PUBLIC_BASE_URL: str = os.environ.get(
+        "PUBLIC_BASE_URL",
+        "/api" if IS_VERCEL else f"http://localhost:{PORT}",
+    )
 
 
 settings = Settings()

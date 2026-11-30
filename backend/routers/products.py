@@ -34,6 +34,8 @@ def upload_image(request: Request, product: UploadFile = File(...)):
     with dest.open("wb") as out:
         shutil.copyfileobj(product.file, out)
 
+    if settings.IS_VERCEL:
+        return {"success": 1, "image_url": f"/api/images/{filename}"}
     base = str(request.base_url).rstrip("/")
     return {"success": 1, "image_url": f"{base}/images/{filename}"}
 

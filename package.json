@@ -1,0 +1,7 @@
+{
+  "name": "shobby-ecommerce",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-vercel.mjs"
+  }
+}

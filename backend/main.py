@@ -1,28 +1,59 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
+import threading
 import uvicorn
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from config import settings
 from db import get_auth_repo, get_data_repo
 from routers import auth_router, cart_router, products_router
 
+_init_lock = threading.Lock()
+_initialized = False
+
+
+def _ensure_initialized() -> None:
+    global _initialized
+    if _initialized:
+        return
+    with _init_lock:
+        if _initialized:
+            return
+        try:
+            settings.UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            pass
+        auth_repo = get_auth_repo()
+        data_repo = get_data_repo()
+        auth_repo.init_schema()
+        data_repo.init_and_seed(settings.PUBLIC_BASE_URL, seed=True)
+        _initialized = True
+        print(
+            f"Shobby FastAPI initialized: auth={auth_repo.backend_name}, store={data_repo.backend_name}"
+        )
+
+
+def _resolve_image_file(filename: str) -> Path | None:
+    for base_dir in (settings.UPLOAD_FOLDER, settings.SEED_IMAGES_DIR):
+        try:
+            root = base_dir.resolve()
+            candidate = (root / filename).resolve()
+        except OSError:
+            continue
+        if candidate.is_relative_to(root) and candidate.is_file():
+            return candidate
+    return None
+
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    settings.UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
-    auth_repo = get_auth_repo()
-    data_repo = get_data_repo()
-    auth_repo.init_schema()
-    data_repo.init_and_seed(settings.PUBLIC_BASE_URL, seed=True)
-    print(
-        f"Shobby FastAPI initialized: auth={auth_repo.backend_name}, store={data_repo.backend_name}"
-    )
+    _ensure_initialized()
     try:
         yield
     finally:
-        auth_repo.close()
-        data_repo.close()
+        get_auth_repo().close()
+        get_data_repo().close()
 
 
 def create_app(use_lifespan: bool = True) -> FastAPI:
@@ -41,8 +72,23 @@ def create_app(use_lifespan: bool = True) -> FastAPI:
         allow_headers=["*"],
     )
 
-    settings.UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
-    app.mount("/images", StaticFiles(directory=str(settings.UPLOAD_FOLDER)), name="images")
+    try:
+        settings.UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass
+
+    @app.middleware("http")
+    async def lazy_init_middleware(request: Request, call_next):
+        if use_lifespan and not _initialized and request.url.path not in {"/", "/health"} and not request.url.path.startswith("/images/"):
+            _ensure_initialized()
+        return await call_next(request)
+
+    @app.get("/images/{filename:path}")
+    def serve_image(filename: str):
+        file_path = _resolve_image_file(filename)
+        if not file_path:
+            raise HTTPException(status_code=404, detail="Image not found")
+        return FileResponse(file_path)
 
     @app.get("/")
     def root():
