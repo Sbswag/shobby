@@ -12,25 +12,32 @@ _init_lock = threading.Lock()
 _initialized = False
 
 
-def _ensure_initialized() -> None:
+def _ensure_initialized(raise_on_error: bool = True) -> bool:
     global _initialized
     if _initialized:
-        return
+        return True
     with _init_lock:
         if _initialized:
-            return
+            return True
         try:
             settings.UPLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
         except OSError:
             pass
         auth_repo = get_auth_repo()
         data_repo = get_data_repo()
-        auth_repo.init_schema()
-        data_repo.init_and_seed(settings.PUBLIC_BASE_URL, seed=True)
+        try:
+            auth_repo.init_schema()
+            data_repo.init_and_seed(settings.PUBLIC_BASE_URL, seed=True)
+        except Exception as exc:
+            print(f"Shobby FastAPI database initialization deferred: {exc}")
+            if raise_on_error:
+                raise
+            return False
         _initialized = True
         print(
             f"Shobby FastAPI initialized: auth={auth_repo.backend_name}, store={data_repo.backend_name}"
         )
+        return True
 
 
 def _resolve_image_file(filename: str) -> Path | None:
@@ -47,7 +54,7 @@ def _resolve_image_file(filename: str) -> Path | None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    _ensure_initialized()
+    _ensure_initialized(raise_on_error=not settings.IS_VERCEL)
     try:
         yield
     finally:
