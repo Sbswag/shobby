@@ -1,0 +1,118 @@
+
+.footer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 40px 20px 0;
+    background: var(--bg-light, #f8f9fa);  
+    text-align: center;
+}
+.footer-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.footer-logo p {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color, #333);
+    margin: 0;
+}
+
+.footer-logo img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.10);
+    border: 2px solid #b2ebf2;
+    background: #fff;
+    transition: transform 0.2s;
+}
+
+
+.footer-logo img:hover {
+    transform: scale(1.07) rotate(-4deg);
+}
+.footer-links{
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 50px;
+    color: #1d1717;
+     font-size: 20px;
+}
+
+.footer-links li {
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.footer-links li:hover {
+    color: var(--primary-color, #007bff);
+    text-decoration: underline;
+}
+
+
+
+.footer-social-icon {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.footer-icons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background: var(--bg-white, #fff);
+    border: 1px solid var(--border-color, #ddd);
+    border-radius: 10px;
+    transition: box-shadow 0.3s ease;
+}
+
+.footer-icons:hover,
+.footer-icons:focus-within {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.footer-icons img {
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.footer-icons img:hover,
+.footer-icons img:focus {
+    transform: scale(1.1);
+}
+
+.footer-copyright {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 20px;
+    color: var(--primary-color, #333);
+    width: 100%;
+}
+
+.footer-copyright hr {
+    width: 80%;
+    height: 2px;
+    border: none;
+    border-radius: 2px;
+    background: var(--bg-light, #eaeaea);
+    margin: 0;
+}
+
+

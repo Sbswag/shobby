@@ -1,0 +1,46 @@
+.item {
+  width: 350px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(66, 211, 239, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.item:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 10px 30px rgba(255, 152, 0, 0.2);
+  border: 1.5px solid #ff9800;
+}
+
+.item p {
+  margin: 6px 0;
+  font-size: 1rem;
+  color: #333;
+  font-weight: 500;
+}
+
+.item-price {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.item-price-new {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a237e;
+  text-shadow: 0 1px 2px rgba(26, 35, 126, 0.1);
+}
+
+.item-price-old {
+  font-size: 18px;
+  font-weight: 500;
+  color: #9b9090;
+  text-decoration: line-through;
+}

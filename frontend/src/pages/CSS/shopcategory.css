@@ -1,0 +1,97 @@
+.shopcategory-banner {
+    display: block;
+    margin: 32px auto;
+    width: 80%;
+    max-width: 1200px;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    object-fit: cover;
+}
+
+.shopcategory-indexSort {
+    display: flex;
+    margin: 0 5vw;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.shopcategory-sort {
+    padding: 12px 28px;
+    border-radius: 40px;
+    border: 1px solid #c9aeae;
+    background: #fff;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+.shopcategory-sort:focus,
+.shopcategory-sort:hover {
+    border-color: #a67c7c;
+    outline: none;
+}
+
+.shopcategory-indexSort p span {
+    font-weight: 700;
+    color: #333;
+    letter-spacing: 0.5px;
+}
+
+.shopcategory-products {
+  border-radius: 16px;
+   background: #fff;
+    box-shadow: 0 8px 32px rgba(50, 188, 212, 0.15), 0 1.5px 8px rgba(217, 119, 225, 0.08);
+    margin: 24px 5vw;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 40px 32px;
+    justify-content: center;
+    align-items: stretch;
+      transition: transform 0.2s, box-shadow 0.2s;
+    padding: 1.5rem;
+    overflow-wrap: break-word;
+}
+
+
+.shopcategory-products > *:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(217, 119, 225, 0.13);
+}
+
+.shopcategory-products > *:focus-visible {
+    outline: 2px solid #d977e1;
+    outline-offset: 4px;
+}
+
+.shopcategory-loadmore {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 233px;
+    margin: 80px auto 40px auto;
+    padding: 14px 24px;
+    text-align: center;
+    background: linear-gradient(90deg, #d977e1 0%, #32bcd4 100%);
+    color: #fff;
+    border: none;
+    border-radius: 74px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(217, 119, 225, 0.25);
+}
+
+.shopcategory-loadmore:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(217, 119, 225, 0.3);
+}
+
+.shopcategory-loadmore:active {
+    transform: scale(0.98);
+}
+
+.shopcategory-loadmore:focus-visible {
+    outline: 3px solid #32bcd4;
+    outline-offset: 4px;
+}

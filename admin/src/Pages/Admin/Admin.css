@@ -1,0 +1,19 @@
+.admin {
+  display: flex;
+  background: #f8fafc;
+  min-height: calc(100vh - 67px);
+}
+
+.admin-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+  background-color: #f8fafc;
+}
+
+@media (max-width: 850px) {
+  .admin {
+    flex-direction: column;
+  }
+}

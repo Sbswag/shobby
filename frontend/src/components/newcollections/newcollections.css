@@ -1,0 +1,52 @@
+.new-collections {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+    min-height: 80vh;
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, #32bcd4 0%, #d977e1 100%);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(50, 188, 212, 0.15), 0 1.5px 8px rgba(217, 119, 225, 0.08);
+}
+
+.new-collections h1 {
+    color: #181616;
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 8px rgba(50, 188, 212, 0.12);
+}
+
+.new-collections hr {
+    width: 120px;
+    height: 5px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #32bdd9 60%, #d977e1 100%);
+    border: none;
+    margin-bottom: 1.5rem;
+}
+
+.collections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin-top: 30px;
+    gap: 2rem;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 1rem;
+}
+
+
+.collections > * {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(50, 188, 212, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    padding: 1.5rem;
+}
+.collections > *:hover {
+    transform: translateY(-6px) scale(1.03);
+    box-shadow: 0 8px 24px rgba(217, 119, 225, 0.13);
+}
