@@ -1,7 +1,6 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 import threading
-import uvicorn
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
@@ -121,4 +120,6 @@ def create_app(use_lifespan: bool = True) -> FastAPI:
 app = create_app()
 
 if __name__ == "__main__":
+    import uvicorn
+
     uvicorn.run("main:app", host=settings.HOST, port=settings.PORT, reload=settings.DEBUG)
